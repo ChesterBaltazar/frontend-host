@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angelo's Burger POS</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="/css/admin-dashboard.css">
+</head>
+<body>
+
+    <!-- Sidebar Toggle Button (will only show on mobile) -->
+    <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="bi bi-list"></i>
+    </button>
+    
+    <!-- Overlay for mobile when sidebar is open -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="sidebar">
+        <img src="/css/Angelo's_Burger.jpg" alt="Angelo's Burger Logo" id="logo">
+        <h1 class="divider"></h1>
+        <div class="menu-top">
+            <div class="menu-item active">
+                <a href="#">
+                    <!-- Dashboard Icon from Flaticon -->
+                    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828765.png" alt="Dashboard" class="menu-icon">
+                    Dashboard
+                </a>
+            </div>
+            <div class="menu-item">
+                <a href="/Dashboard/Admin-dashboard/Inventory">
+                    <!-- Inventory Icon from Flaticon -->
+                    <img src="https://cdn-icons-png.flaticon.com/512/8229/8229337.png" alt="Inventory" class="menu-icon">
+                    Inventory
+                    <span id="inventoryNotificationBadge" class="notification-badge" style="display: none;">0</span>
+                </a>
+            </div>
+            <div class="menu-item">
+                <a href="/Dashboard/Admin-dashboard/Reports">
+                    <!-- Reports Icon from Flaticon -->
+                    <img src="https://cdn-icons-png.flaticon.com/512/3286/3286169.png" alt="Reports" class="menu-icon">
+                    Reports
+                </a>
+            </div>
+        </div>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="menu-item">
+            <a href="/Dashboard/Admin-dashboard/Settings">
+                <!-- Settings Icon from Flaticon -->
+                <img src="https://cdn-icons-png.flaticon.com/512/3524/3524636.png" alt="Settings" class="menu-icon">
+                Settings
+            </a>
+        </div>
+        <div class="logout-section">
+            <button class="logout-btn">
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+            </button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="dashboard-header">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div class="page-title">
+                    Dashboard
+                    <!-- <span id="connectionStatus" class="status-indicator status-connecting">Connecting</span> -->
+                </div>
+            </div>
+            <div class="date-display" id="current-date"></div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-icon icon-sales">₱</div>
+                <div class="metric-title">Total Sales</div>
+                <div class="metric-value" id="totalSales">₱0.00</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon icon-profit">📈</div>
+                <div class="metric-title">Profit</div>
+                <div class="metric-value" id="netProfit">₱0.00</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon icon-orders">🛒</div>
+                <div class="metric-title">Orders Today</div>
+                <div class="metric-value" id="ordersToday">0</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon icon-customers">👥</div>
+                <div class="metric-title">Total Customers</div>
+                <div class="metric-value" id="totalCustomers">0</div>
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            <div class="content-box">
+                <h3 class="section-title">All Sales</h3>
+                <div id="recentSalesContainer">
+                    <div class="sales-item" style="display: none;">
+                        <div class="order-info">
+                            <h4></h4>
+                            <p></p>
+                            <span class="order-time"></span>
+                        </div>
+                        <div style="display: flex; align-items: center;">
+                            <div class="order-amount"></div>
+                            <div class="order-status status-completed"></div>
+                        </div>
+                    </div>
+                    <div class="sales-item" style="display: none;">
+                        <div class="order-info">
+                            <h4></h4>
+                            <p></p>
+                            <span class="order-time"></span>
+                        </div>
+                        <div style="display: flex; align-items: center;">
+                            <div class="order-amount"></div>
+                            <div class="order-status status-completed"></div>
+                        </div>
+                    </div>
+                    <div class="sales-item" style="display: none;">
+                        <div class="order-info">
+                            <h4></h4>
+                            <p></p>
+                            <span class="order-time"></span>
+                        </div>
+                        <div style="display: flex; align-items: center;">
+                            <div class="order-amount"></div>
+                            <div class="order-status status-completed"></div>
+                        </div>
+                    </div>
+                    <div class="sales-item" style="display: none;">
+                        <div class="order-info">
+                            <h4></h4>
+                            <p></p>
+                            <span class="order-time"></span>
+                        </div>
+                        <div style="display: flex; align-items: center;">
+                            <div class="order-amount"></div>
+                            <div class="order-status status-pending"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-box">
+                <h3 class="section-title">Low Stock Alert</h3>
+                <div id="lowStockContainer">
+                    <div class="alert-item" style="display: none;">
+                        <div class="alert-icon"></div>
+                        <div class="alert-text"></div>
+                    </div>
+                    <div class="alert-item" style="display: none;">
+                        <div class="alert-icon"></div>
+                        <div class="alert-text"></div>
+                    </div>
+                    <div class="alert-item" style="display: none;">
+                        <div class="alert-icon"></div>
+                        <div class="alert-text"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Stock Request Panel -->
+        <div class="stock-request-panel">
+            <div class="stock-request-header">
+                <h3>All Stock Requests</h3>
+                <span id="pendingCountBadge" class="stock-request-badge" style="display: none;">0</span>
+            </div>
+            <div id="stockRequestsContainer">
+                <div class="no-requests">No requests made</div>
+            </div>
+        </div>
+    </div>
+
+   <script>
+      
+   </script>
+    
+    <script src="/js/admin-dashboard.js"></script>
+</body>
+</html>
